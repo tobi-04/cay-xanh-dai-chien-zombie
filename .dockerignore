@@ -1,0 +1,10 @@
+# Không đưa vào image: công cụ build, kiểm thử, tài liệu, bí mật
+.env
+.env.*
+!.env.example
+tools
+server/tests
+*.md
+*.command
+**/.DS_Store
+.git

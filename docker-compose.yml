@@ -1,0 +1,28 @@
+# Chạy trên VPS:  cp .env.example .env  → sửa HOST_KEY, PUBLIC_URL (+ BIND_IP, TRUST_PROXY nếu có tên miền)  →  docker compose up -d --build
+services:
+  zombie-quiz:
+    build: .
+    container_name: zombie-quiz
+    ports:
+      # Có tên miền: BIND_IP=127.0.0.1 để chỉ proxy trên VPS vào được cổng 2809
+      - "${BIND_IP:-0.0.0.0}:2809:2809"
+    environment:
+      PORT: "2809"
+      # Mã MC bí mật (≥ 12 ký tự). Ai có mã này là MC — không chia sẻ.
+      HOST_KEY: ${HOST_KEY:?Hãy đặt HOST_KEY trong file .env}
+      # Địa chỉ học sinh dùng để vào (in vào mã QR), ví dụ https://quiz.ten-mien.vn hoặc http://203.0.113.5:2809
+      PUBLIC_URL: ${PUBLIC_URL:?Hãy đặt PUBLIC_URL trong file .env}
+      # 1 = đứng sau reverse proxy, lấy IP thật của học sinh từ X-Forwarded-For
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    restart: unless-stopped
+    init: true
+    # Siết quyền: máy chủ chỉ đọc file, không cần ghi hay quyền hệ thống nào
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 100

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b2a16">
+<title>Đua giành quyền – Cây Xanh Đại Chiến Zombie</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<header class="top">
+  <div class="sun"><span id="pts">0</span></div>
+  <div class="me" id="me"></div>
+  <button class="rank-btn hidden" id="btn-rank" type="button" aria-label="Xem bảng xếp hạng">🏆</button>
+</header>
+
+<main>
+  <!-- Vào phòng -->
+  <section class="view" id="v-join">
+    <div class="board">
+      <div class="grass"></div>
+      <h1 class="b-title">VÀO VƯỜN</h1>
+      <form id="join-form">
+        <label for="name">Tên của bạn</label>
+        <input id="name" maxlength="24" autocomplete="name" placeholder="Ví dụ: Minh Tâm" required>
+        <button class="pill green" type="submit">VÀO PHÒNG ▶</button>
+      </form>
+      <p class="msg" id="join-msg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- Chờ -->
+  <section class="view hidden" id="v-wait">
+    <img class="hero bob" src="/assets/img/peashooter.gif" alt="">
+    <div class="board">
+      <h1 class="b-title" id="wait-title">Chờ MC…</h1>
+      <p class="msg">Nhìn lên màn chiếu! Khi phép tính hiện trên điện thoại, bấm đáp án đúng <b>nhanh nhất</b> để giành quyền trả lời.</p>
+      <button class="pill brown small" id="btn-rename" type="button">Đổi tên</button>
+    </div>
+    <img class="peek" src="/assets/img/zombie-walk.gif" alt="">
+  </section>
+
+  <!-- Đếm ngược -->
+  <section class="view hidden" id="v-count"><div class="count" id="count" aria-live="assertive">3</div><p class="msg strong">Chuẩn bị…</p></section>
+
+  <!-- Đua -->
+  <section class="view hidden" id="v-live">
+    <div class="scroll"><div class="problem" id="problem"></div></div>
+    <div class="answers" id="choices"></div>
+    <p class="msg strong" id="live-msg" role="status"></p>
+  </section>
+
+  <!-- Chọn hoa may mắn (sau khi trả lời đúng) -->
+  <section class="view hidden" id="v-pick">
+    <div class="board pick-board">
+      <h1 class="b-title" id="pick-title"></h1>
+      <p class="msg" id="pick-sub" role="status"></p>
+    </div>
+    <div class="flowers" id="flowers"></div>
+    <button class="pill gold hidden" id="btn-lock" type="button">CHỐT BÔNG NÀY ✓</button>
+  </section>
+
+  <!-- Kết quả chung cuộc (khi MC kết thúc game) -->
+  <section class="view hidden" id="v-final">
+    <img class="r-img small" src="/assets/img/you-win.gif" alt="">
+    <div class="board final-board">
+      <h1 class="b-title">KẾT QUẢ CHUNG CUỘC</h1>
+      <div class="my-result" id="my-result"></div>
+      <ol class="rank-list" id="final-list"></ol>
+    </div>
+  </section>
+
+  <!-- Kết quả -->
+  <section class="view hidden" id="v-result">
+    <img class="r-img" id="r-img" src="" alt="">
+    <div class="board">
+      <h1 class="b-title" id="r-title"></h1>
+      <p class="msg" id="r-sub"></p>
+    </div>
+  </section>
+</main>
+
+<div class="offline hidden" id="offline" role="alert">Mất kết nối… đang thử lại</div>
+<div class="toast hidden" id="toast" role="alert"></div>
+<!-- bảng xếp hạng mở bằng nút 🏆 -->
+<div class="sheet hidden" id="rank-sheet" role="dialog" aria-label="Bảng xếp hạng">
+  <div class="board sheet-board">
+    <h1 class="b-title">BẢNG XẾP HẠNG</h1>
+    <ol class="rank-list" id="rank-list"></ol>
+    <button class="pill green" id="btn-rank-close" type="button">ĐÓNG</button>
+  </div>
+</div>
+<script src="sound.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

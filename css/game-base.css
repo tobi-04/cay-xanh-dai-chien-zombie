@@ -1,0 +1,67 @@
+/* Khung sân khấu 1280×720, nút bấm và các thành phần dùng chung — màu lấy theo Slide.pptx */
+:root { --brown: #93582c; --brown-rim: #d5955c; --brown-dark: #4f2a0c; --lime: #b2dd2c; --green: #78bf41; --tan: #d9a05c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Baloo 2', 'Segoe UI', sans-serif; user-select: none; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform: translate(-50%, -50%) scale(var(--s, 1)); overflow: hidden; background: #000; }
+.screen { position: absolute; inset: 0; display: none; }
+.screen.active { display: block; }
+img { -webkit-user-drag: none; }
+
+/* chữ kiểu game: viền đen dày như slide */
+.big-text { font-family: 'Bungee', 'Baloo 2', sans-serif; font-size: 72px; line-height: 1; -webkit-text-stroke: 4px #111; paint-order: stroke fill; }
+.big-text.good { color: var(--lime); text-shadow: 0 6px 0 #1f4d0c; }
+.big-text.bad { color: #ff3b2f; text-shadow: 0 6px 0 #5e0c08; animation: shake .5s; }
+
+/* nút bo tròn */
+.pill-btn { --top: #9be85c; --bot: var(--green); --edge: #1d3d0a; font-family: 'Bungee', 'Baloo 2', sans-serif; font-size: 26px; color: #fff; cursor: pointer; white-space: nowrap;
+  padding: 10px 30px; border-radius: 40px; border: 5px solid var(--edge); background: linear-gradient(var(--top), var(--bot));
+  box-shadow: 0 6px 0 var(--edge), 0 12px 22px rgba(0,0,0,.4); -webkit-text-stroke: 2px rgba(0,0,0,.55); paint-order: stroke fill; transition: transform .12s, filter .12s; }
+.pill-btn:hover { transform: translateY(-3px) scale(1.05); filter: brightness(1.1); }
+.pill-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--edge); }
+.pill-btn:disabled { filter: grayscale(.85) brightness(.85); opacity: .78; cursor: not-allowed; transform: none; }
+.pill-btn.lime { --top: #d8f56a; --bot: var(--lime); --edge: #3f5a08; }
+.pill-btn.brown { --top: #c98a55; --bot: var(--brown); --edge: var(--brown-dark); }
+.pill-btn.red { --top: #ff7a6b; --bot: #d6332a; --edge: #5e0c08; }
+.pill-btn.small { font-size: 16px; padding: 4px 14px; border-width: 3px; box-shadow: 0 4px 0 var(--edge); }
+.pulse { animation: pulse 1.3s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.07); } }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+.blink { animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.row { display: flex; justify-content: center; gap: 18px; }
+
+/* nút ô vuông "quay lại" (hình từ slide) */
+.tile-btn { position: absolute; top: 10px; right: 130px; width: 54px; height: 54px; border: none; border-radius: 10px; cursor: pointer; z-index: 20;
+  background: url(../assets/img/btn-back.jpg) -14px -14px / 93px 93px; box-shadow: 0 4px 10px rgba(0,0,0,.5); transition: transform .12s; }
+.tile-btn:hover { transform: scale(1.1); }
+.corner-btns { position: absolute; right: 12px; top: 10px; display: flex; gap: 8px; z-index: 60; }
+.round-btn { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #333; background: radial-gradient(#fff, #cfd4d8); cursor: pointer; font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+.round-btn img { width: 34px; }
+.round-btn.muted { filter: grayscale(1) opacity(.5); }
+
+/* bộ đếm mặt trời (gif từ slide, che số "75" để hiện điểm thật) */
+.sun-counter { position: absolute; left: 6px; top: 4px; width: 200px; height: 110px; background: url(../assets/img/sun-counter.gif) 0 0 / 100% 100% no-repeat; z-index: 20; }
+.sun-num { position: absolute; left: 66px; top: 14px; width: 96px; height: 35px; border-radius: 9px; background: #4a4535; color: #fff; font: 800 30px/35px 'Baloo 2', sans-serif; text-align: center; }
+.sun-counter.small { position: relative; left: 0; top: 0; flex: none; transform-origin: 0 0; }
+
+/* thanh tiến trình kiểu cờ màn chơi */
+.meter, .q-progress { position: relative; height: 30px; border-radius: 16px; background: #3b2a16; border: 4px solid var(--tan); box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+.meter-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 12px; background: linear-gradient(var(--lime), var(--green)); transition: width .8s cubic-bezier(.3, 1.4, .5, 1); }
+.meter-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 17px; -webkit-text-stroke: 3px #1b1206; paint-order: stroke fill; text-shadow: 0 1px 3px #000; }
+
+/* hộp thoại kiểu bảng gỗ */
+.overlay, .modal { position: absolute; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.5); }
+.overlay.show, .modal.show { display: flex; }
+.modal { z-index: 70; }
+.ov-card { position: relative; width: 760px; text-align: center; padding: 26px 34px 28px; border-radius: 28px; background: var(--brown); border: 8px solid var(--brown-rim);
+  box-shadow: inset 0 0 0 3px #5b3518, 0 14px 40px rgba(0,0,0,.6); color: #fff; animation: popIn .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes popIn { from { transform: scale(.3); opacity: 0; } }
+.ov-mark { position: absolute; right: -50px; top: -70px; width: 150px; transform: rotate(8deg); animation: popIn .6s .15s both; }
+.howto-card { width: 900px; }
+.howto-list { text-align: left; margin: 12px 0 16px 30px; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.howto-list li { margin: 6px 0; padding-left: 4px; }
+.howto-list li::marker { color: #ffe46b; font-weight: 800; }
+.race-rule { display: none; }
+body.race-on .race-rule { display: list-item; }   /* có máy chủ: luật đua bằng điện thoại */
+body.race-on .solo-rule { display: none; }        /* không có máy chủ: luật giơ tay như cũ */

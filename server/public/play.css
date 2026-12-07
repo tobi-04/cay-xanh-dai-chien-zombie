@@ -1,0 +1,115 @@
+/* Màn điện thoại theo phong cách slide zombie: nền bãi cỏ, bảng gỗ, ô đáp án nâu viền vàng, chữ Bungee viền đen.
+   Nguyên tắc: khối to, tương phản cao, nút ≥ 64px dễ bấm bằng ngón cái, chuyển động 200–300ms. */
+:root { --brown: #93582c; --rim: #d5955c; --dark: #4f2a0c; --lime: #b2dd2c; --green: #78bf41; --gold: #ffd23d; --cream: #fff8e6; --red: #e5432f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body { min-height: 100dvh; display: flex; flex-direction: column; font: 600 17px/1.35 'Baloo 2', system-ui, sans-serif; color: #fff;
+  background: linear-gradient(rgba(10,25,5,.55), rgba(10,25,5,.75)), url(/assets/img/lawn-bg.jpg) center / cover fixed, #2d5a1b;
+  -webkit-tap-highlight-color: transparent; user-select: none; }
+.hidden { display: none !important; }
+
+/* thanh trên: bộ đếm mặt trời giống slide */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: rgba(40,25,8,.75); border-bottom: 3px solid var(--rim); }
+.sun { position: relative; width: 132px; height: 72px; background: url(/assets/img/sun-counter.gif) 0 0 / 100% 100% no-repeat; flex: none; }
+.sun span { position: absolute; left: 43px; top: 9px; width: 64px; height: 25px; border-radius: 7px; background: #4a4535; text-align: center; font: 800 20px/25px 'Baloo 2', sans-serif; }
+.me { font-weight: 800; font-size: 16px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+main { flex: 1; display: flex; }
+.view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px 14px calc(24px + env(safe-area-inset-bottom)); text-align: center; position: relative; overflow: hidden; }
+
+/* bảng gỗ có cỏ + hoa hướng dương ở mép trên (cắt từ hình trong slide) */
+.board { position: relative; width: 100%; max-width: 420px; background: #93582c; border: 6px solid #c78549; border-radius: 22px; box-shadow: inset 0 0 0 3px #5b3518, 0 10px 24px rgba(0,0,0,.5); padding: 22px 18px 20px; animation: popIn .3s ease-out; }
+.grass { position: absolute; left: 50%; top: -58px; width: 260px; height: 70px; margin-left: -130px; background: url(/assets/img/question-board.png) -190px -46px / 640px 360px no-repeat; }
+.b-title { font: 28px/1.1 'Bungee', sans-serif; color: var(--gold); -webkit-text-stroke: 5px var(--dark); paint-order: stroke fill; margin-bottom: 10px; }
+form { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+label { font-weight: 800; color: var(--cream); }
+input { font: 800 22px 'Baloo 2', sans-serif; padding: 12px 14px; min-height: 56px; border-radius: 14px; border: 4px solid var(--rim); background: var(--cream); color: var(--dark); outline: none; text-align: center; }
+input:focus-visible { border-color: var(--lime); box-shadow: 0 0 0 4px rgba(178,221,44,.45); }
+.msg { color: var(--cream); font-size: 17px; }
+.msg.strong { font-weight: 800; font-size: 19px; text-shadow: 0 2px 4px #000; }
+
+/* nút viên thuốc giống game */
+.pill { font: 22px 'Bungee', sans-serif; color: #fff; min-height: 56px; padding: 8px 18px; border-radius: 40px; border: 5px solid #1d3d0a; cursor: pointer;
+  background: linear-gradient(#9be85c, var(--green)); box-shadow: 0 6px 0 #1d3d0a; -webkit-text-stroke: 2px rgba(0,0,0,.5); paint-order: stroke fill; transition: transform .15s, box-shadow .15s; }
+.pill:active { transform: translateY(4px); box-shadow: 0 2px 0 #1d3d0a; }
+.pill:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+.pill.brown { background: linear-gradient(#c98a55, var(--brown)); border-color: var(--dark); box-shadow: 0 5px 0 var(--dark); }
+.pill.small { font-size: 15px; min-height: 44px; margin-top: 12px; }
+
+.hero { width: 150px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+.peek { position: absolute; right: -24px; bottom: -10px; height: 170px; opacity: .9; pointer-events: none; }
+.bob { animation: bob 2.4s ease-in-out infinite; }
+.count { font: 150px/1 'Bungee', sans-serif; color: #ff2a1a; -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 0 8px 0 #000; animation: countIn .5s ease-out; }
+
+/* cuộn giấy chứa phép tính + 4 ô đáp án nâu như slide 8 */
+.scroll { width: 100%; max-width: 440px; background: linear-gradient(#f2cb85, #d9a05d); border: 5px solid #844520; border-radius: 18px; box-shadow: inset 0 6px 0 rgba(255,255,255,.55), 0 8px 14px rgba(0,0,0,.45); padding: 12px 10px; }
+.problem { font: clamp(28px, 10vw, 46px)/1.1 'Bungee', sans-serif; color: var(--dark); }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 440px; }
+.ans { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 19vh; border-radius: 20px; cursor: pointer;
+  background: var(--brown); border: 6px solid var(--rim); box-shadow: 0 6px 0 var(--dark), 0 10px 18px rgba(0,0,0,.45);
+  color: #fff; font: clamp(28px, 9vw, 42px) 'Bungee', sans-serif; -webkit-text-stroke: 4px var(--dark); paint-order: stroke fill; transition: transform .15s, filter .15s; }
+.ans .key { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(#fff7c2, #ffcf33); border: 3px solid var(--dark); color: var(--dark); font-size: 20px; line-height: 34px; -webkit-text-stroke: 0; flex: none; }
+.ans:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--dark); }
+.ans:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.answers.locked .ans { cursor: default; }
+.answers.locked .ans:not(.picked) { filter: grayscale(.8) brightness(.55); }
+.ans.picked { border-color: var(--gold); transform: scale(1.03); }
+.ans.picked.ok { background: linear-gradient(#9be85c, var(--green)); border-color: #d8f56a; }
+.ans.picked.bad { background: linear-gradient(#ff7a6b, #c62f26); border-color: #ffb3a8; }
+
+.r-img { width: 220px; max-width: 70vw; filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)); animation: popIn .35s ease-out; }
+#v-result.win .board { animation: popIn .3s ease-out, glow 1.4s .4s ease-in-out infinite; }
+.offline { position: fixed; left: 0; right: 0; bottom: 0; background: var(--red); text-align: center; font-weight: 800; padding: 8px calc(8px + env(safe-area-inset-bottom)); }
+
+@keyframes popIn { from { transform: scale(.7); } } /* không dùng opacity: lỡ máy đứng hình giữa chừng thì chữ vẫn rõ */
+@keyframes countIn { from { transform: scale(2.4); opacity: 0; } }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+@keyframes glow { 50% { box-shadow: inset 0 0 0 3px #5b3518, 0 0 0 8px rgba(255,210,61,.45), 0 0 40px rgba(255,210,61,.9); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* chọn hoa may mắn: 5 bông hướng dương lấy từ slide */
+.pick-board { padding: 16px 14px; }
+.flowers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 440px; }
+.flower { position: relative; width: calc(33% - 8px); aspect-ratio: 1 / 1.05; border-radius: 20px; cursor: pointer; padding: 6px 4px 30px;
+  background: var(--brown); border: 5px solid var(--rim); box-shadow: 0 6px 0 var(--dark), 0 10px 16px rgba(0,0,0,.45); transition: transform .2s, filter .2s, box-shadow .2s; }
+.flower img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.flower .tag { position: absolute; left: 6px; right: 6px; bottom: 6px; border-radius: 12px; background: var(--dark); font: 17px/26px 'Bungee', sans-serif; color: var(--gold); }
+.flower:disabled { cursor: default; }
+.flower.aim { border-color: var(--gold); transform: translateY(-6px) scale(1.08); box-shadow: 0 0 0 5px rgba(255,210,61,.5), 0 0 28px rgba(255,210,61,.9); animation: wiggle .6s ease-in-out infinite; }
+.flower.dim { filter: grayscale(.7) brightness(.6); }
+.flower.chosen { border-color: #fff; transform: scale(1.1); animation: popIn .35s ease-out; }
+.flower .tag.pos { background: #2f8a1c; color: #fff; }
+.flower .tag.neg { background: #b3261e; color: #fff; }
+.flower:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+#btn-lock { background: linear-gradient(#ffe46b, #f0a400); border-color: #6b3a0e; box-shadow: 0 6px 0 #6b3a0e; width: 100%; max-width: 440px; }
+.big-gain { font-size: 40px !important; }
+.big-gain.neg { color: #ff8a7a !important; }
+@keyframes wiggle { 50% { rotate: -4deg; } }
+
+/* nút + bảng xếp hạng */
+.rank-btn { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--rim); background: radial-gradient(#fff7c2, #ffcf33); font-size: 24px; cursor: pointer; box-shadow: 0 3px 0 var(--dark); }
+.rank-btn:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.sheet { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.6); }
+.sheet-board { max-height: 86dvh; display: flex; flex-direction: column; }
+.rank-list { list-style: none; display: flex; flex-direction: column; gap: 6px; overflow: auto; margin: 6px 0 14px; text-align: left; }
+.rank-list li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: var(--cream); color: var(--dark); font-weight: 800; }
+.rank-list li.me { background: var(--gold); outline: 3px solid #fff; }
+.rank-list .rk { width: 28px; text-align: center; }
+.rank-list .nm { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-list .pt { font-family: 'Bungee', sans-serif; }
+.rank-list .pt.neg { color: #b3261e; }
+
+/* kết quả chung cuộc */
+.r-img.small { width: 200px; margin-bottom: -40px; }
+.final-board { max-height: 78dvh; display: flex; flex-direction: column; }
+.final-board .rank-list { flex: 1; }
+.my-result { background: rgba(0,0,0,.25); border-radius: 16px; padding: 10px; color: #fff; }
+.my-rank { font-size: 18px; font-weight: 800; }
+.my-rank b { font-size: 26px; color: var(--gold); }
+.my-pts { font: 40px 'Bungee', sans-serif; color: var(--gold); -webkit-text-stroke: 4px var(--dark); paint-order: stroke fill; }
+.my-pts.neg { color: #ff8a7a; }
+.my-stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; font-weight: 700; }
+.my-flowers { margin-top: 4px; font-size: 15px; color: var(--cream); }
+
+/* thông báo trừ điểm */
+.toast { position: fixed; left: 0; right: 0; margin: 0 auto; top: 92px; z-index: 30; width: max-content; max-width: 92vw; background: #b3261e; color: #fff; border: 3px solid #fff; border-radius: 18px; padding: 8px 18px; font: 20px 'Bungee', sans-serif; box-shadow: 0 8px 20px rgba(0,0,0,.5); animation: popIn .3s; }
