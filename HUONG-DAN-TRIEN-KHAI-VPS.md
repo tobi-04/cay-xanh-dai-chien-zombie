@@ -108,3 +108,18 @@ curl -sI https://quiz.ten-mien-cua-ban.vn/play | head -1   # phải ra HTTP/2 20
 ```
 Dùng: MC mở `https://quiz.ten-mien-cua-ban.vn/?key=HOST_KEY_CUA_BAN`, học sinh vào `https://quiz.ten-mien-cua-ban.vn/play` (mã QR tự dùng địa chỉ này).
 Nếu bảng xếp hạng không tự cập nhật thì proxy đang gom dữ liệu: kiểm tra lại `proxy_buffering off` / `flush_interval -1`.
+
+## 7. Chạy trên máy ở nhà (IP nhà, không dùng tunnel)
+
+Mạng nhà khác VPS ở hai điểm: phải **chuyển cổng 80, 443** trên modem về máy chạy game, và **IP nhà thường đổi** khi modem khởi động lại. Bật DDNS để bản ghi tên miền tự cập nhật theo IP mới, khoảng 1–2 phút sau là vào lại được:
+
+1. Cloudflare → **My Profile → API Tokens → Create Token** → chọn mẫu **Edit zone DNS**. Ở mục Zone Resources chỉ chọn tên miền của bạn rồi tạo token.
+2. Trong `.env`:
+   ```bash
+   CLOUDFLARE_API_TOKEN=token-vừa-tạo
+   DDNS_DOMAIN=quiz.ten-mien-cua-ban.vn
+   ```
+3. Chạy `docker compose --profile ddns up -d`. Xem nó đã cập nhật chưa bằng `docker logs zombie-quiz-ddns`.
+
+Bản ghi `quiz` để **DNS only** (mây xám). DDNS sẽ tự tạo hoặc sửa bản ghi `A` theo IP hiện tại, TTL 60 giây.
+Lưu ý: modem phải nhận IP công khai thật. Nếu IP trên trang quản trị modem khác với `curl ifconfig.me` thì nhà mạng đang dùng CGNAT, cách này không chạy được. Khi đó dùng Cloudflare Tunnel.

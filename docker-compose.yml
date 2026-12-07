@@ -26,3 +26,24 @@ services:
       - no-new-privileges:true
     mem_limit: 256m
     pids_limit: 100
+
+  # Tuỳ chọn — chạy thẳng bằng IP nhà (DNS only, không tunnel): tự cập nhật bản ghi quiz trên Cloudflare khi IP đổi.
+  # Bật bằng:  docker compose --profile ddns up -d   (cần CLOUDFLARE_API_TOKEN và DDNS_DOMAIN trong .env)
+  ddns:
+    image: favonia/cloudflare-ddns:latest
+    container_name: zombie-quiz-ddns
+    profiles: ["ddns"]
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      DOMAINS: ${DDNS_DOMAIN:-}
+      PROXIED: "false"       # DNS only (mây xám), đi thẳng vào máy này
+      IP6_PROVIDER: none     # mạng nhà thường chỉ dùng IPv4
+      UPDATE_CRON: "@every 1m"
+      TTL: "60"              # điện thoại chỉ nhớ IP cũ tối đa 60 giây
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
