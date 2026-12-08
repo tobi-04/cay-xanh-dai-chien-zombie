@@ -96,7 +96,7 @@ function render() {
   const me = S.players.find(p => p.id === pid);
   if (!me) { // bị MC mời ra khỏi phòng hoặc máy chủ khởi động lại
     show('v-join'); $('#me').textContent = ''; $('#btn-rank').classList.add('hidden'); $('#rank-sheet').classList.add('hidden');
-    if (joined) { $('#join-msg').textContent = 'Bạn không còn ở trong phòng. Hỏi MC nếu cần vào lại.'; joined = false; if (es) es.close(); }
+    if (joined) { $('#name').value = myName; $('#join-msg').textContent = 'Bạn đã ra khỏi phòng. Bấm VÀO PHÒNG để vào lại.'; joined = false; if (es) es.close(); }
     return;
   }
   $('#btn-rank').classList.remove('hidden');

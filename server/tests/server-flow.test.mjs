@@ -169,16 +169,17 @@ test('kết thúc game: mọi màn hình chuyển sang kết quả chung; chơi 
   assert.deepEqual(me.stats, { wins: 0, correct: 0, wrong: 0, flowers: [] });
 });
 
-test('mời ra khỏi phòng: người bị mời biến mất khỏi bảng và không vào lại bằng mã cũ được', async () => {
+test('mời ra khỏi phòng: người bị mời biến mất khỏi bảng, vào lại được như người chơi mới', async () => {
   const host = listen();
   const p = (await post('/api/join', { name: 'Phá rối' })).body.pid;
   await until(() => host.last && host.last.players.some(q => q.id === p));
   await post('/api/host/kick', { id: p });
   await until(() => !host.last.players.some(q => q.id === p));
-  const again = await post('/api/join', { pid: p, name: 'Phá rối' });
-  assert.equal(again.status, 403);
-  assert.ok(again.body.error);
-  assert.ok((await post('/api/answer', { pid: p, roundNo: 1, choice: 0 })).body.error);
+  assert.ok((await post('/api/answer', { pid: p, roundNo: 1, choice: 0 })).body.error, 'mã cũ không còn dùng được');
+  const again = await post('/api/join', { pid: p, name: 'Vào lại' }); // điện thoại cũ gửi lại pid + token cũ
+  assert.equal(again.status, 200);
+  assert.notEqual(again.body.pid, p, 'được cấp người chơi mới, điểm cũ không quay lại');
+  await until(() => host.last.players.some(q => q.id === again.body.pid && q.name === 'Vào lại' && q.score === 0));
 });
 
 test('MC chọn hoa giúp khi điện thoại bạn đó gặp sự cố; idle xóa lượt chọn hoa', async () => {

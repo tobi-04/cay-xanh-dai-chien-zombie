@@ -77,7 +77,7 @@ const Board = {
 
   kick(id) {
     const p = Race.S && Race.S.players.find(x => x.id === id);
-    if (p && confirm(`Mời "${p.name}" ra khỏi phòng? Bạn này sẽ không vào lại được bằng điện thoại cũ.`)) Race.host('kick', { id });
+    if (p && confirm(`Mời "${p.name}" ra khỏi phòng? Điểm của bạn này sẽ bị xóa (vẫn vào lại được như người mới).`)) Race.host('kick', { id });
   },
 
   update() {

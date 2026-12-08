@@ -31,7 +31,7 @@ const JOIN_LIMIT = 60, JOIN_WINDOW_MS = 60000;  // mỗi địa chỉ IP vào ph
 const MAX_BODY = 2000;
 
 const WRONG_PENALTY = 10; // người giữ quyền trả lời sai câu hỏi chính bị trừ 10 điểm
-const game = { players: new Map(), round: null, roundNo: 0, holder: null, pick: null, final: false, kicked: new Set(), notice: null };
+const game = { players: new Map(), round: null, roundNo: 0, holder: null, pick: null, final: false, notice: null };
 let noticeSeq = 0;
 const newStats = () => ({ wins: 0, correct: 0, wrong: 0, flowers: [] });
 const clients = new Set(); // các kết nối SSE đang mở
@@ -219,7 +219,7 @@ const HOST_ACTIONS = {
   start: () => { game.final = false; startRound(); },
   finish: () => finishRound(),
   judge: body => judge(!!body.correct),
-  kick: body => { if (game.players.delete(body.id)) game.kicked.add(body.id); if (game.holder === body.id) game.holder = null; broadcast(); },
+  kick: body => { game.players.delete(body.id); if (game.holder === body.id) game.holder = null; broadcast(); }, // bị mời ra vẫn vào lại được, như người chơi mới
   final: () => { clearTimers(); game.round = null; game.holder = null; game.pick = null; game.final = true; broadcast(); }, // hết game: mọi màn hình hiện kết quả chung
   idle: () => { clearTimers(); game.round = null; game.holder = null; game.pick = null; broadcast(); }, // xong câu hỏi: điện thoại về màn chờ
   reset: () => { clearTimers(); game.players.forEach(p => { p.score = 0; p.stats = newStats(); }); game.round = null; game.holder = null; game.pick = null; game.final = false; game.notice = null; game.roundNo = 0; broadcast(); },
@@ -250,7 +250,6 @@ createServer(async (req, res) => {
       const body = await readJson(req);
       const name = String(body.name || '').replace(/\s+/g, ' ').trim().slice(0, 24);
       if (!name) return send(res, 400, { error: 'Hãy nhập tên' });
-      if (game.kicked.has(body.pid)) return send(res, 403, { error: 'Bạn đã được MC mời ra khỏi phòng.' });
       // vào lại (tải lại trang) chỉ khi có đúng mã bí mật; biết mỗi pid của người khác thì chỉ tạo được người chơi mới
       let p = owns(body.pid, body.token) ? game.players.get(body.pid) : null;
       if (!p) {

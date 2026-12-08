@@ -16,7 +16,7 @@
 4. Không muốn đua câu nào thì bấm **MC tự chọn người trả lời** để mở khóa đáp án.
 
 ## Bảng xếp hạng & kết thúc
-- Góc trái trên màn MC luôn hiện **top 3** (thanh dài nhất là hạng 1). Bấm vào đó hoặc nút 🏆 ở góc phải để xem **bảng xếp hạng đầy đủ**: điểm, số lần thắng đua, đúng, sai, điểm hoa. Nút **✕** ở mỗi dòng để mời người đó ra khỏi phòng (không vào lại được bằng điện thoại cũ).
+- Góc trái trên màn MC luôn hiện **top 3** (thanh dài nhất là hạng 1). Bấm vào đó hoặc nút 🏆 ở góc phải để xem **bảng xếp hạng đầy đủ**: điểm, số lần thắng đua, đúng, sai, điểm hoa. Nút **✕** ở mỗi dòng để mời người đó ra khỏi phòng (điểm bị xóa; bạn đó vẫn vào lại được như người chơi mới).
 - Học sinh bấm 🏆 trên điện thoại để xem thứ hạng bất cứ lúc nào.
 - Khi MC vào màn chiến thắng, mọi điện thoại tự chuyển sang **Kết quả chung cuộc**: hạng, điểm, thống kê của mình và cả bảng xếp hạng. MC bấm **📊 Bảng điểm chi tiết** để chiếu bảng đầy đủ.
 - **↻ Chơi lại từ đầu** đưa điểm của cả phòng về 0 (có hỏi xác nhận).
