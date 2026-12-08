@@ -106,5 +106,11 @@ sudo ufw allow 80/tcp && sudo ufw allow 443/tcp
 sudo ufw delete allow 2809/tcp     # nếu trước đó đã mở
 curl -sI https://quiz.ten-mien-cua-ban.vn/play | head -1   # phải ra HTTP/2 200 hoặc HTTP/1.1 200
 ```
+**Dùng Nginx UI** (mỗi site có 2 khối server: cổng 80 và 443):
+- Khối **443** (có `ssl_certificate`) phải có `location /` với nội dung như khối nginx ở trên. Thiếu cái này thì mọi trang đều 404.
+- Đừng sửa `location ~ /.well-known/acme-challenge`. Nó phải trỏ `proxy_pass http://127.0.0.1:9180;` (cổng Nginx UI dùng để gia hạn chứng chỉ). Nếu trỏ sang 2809 thì chứng chỉ không tự gia hạn được.
+- Nginx UI chạy trong Docker, nên xem cấu hình thật bằng: `docker exec nginx-ui nginx -T | grep -n -A30 "server_name quiz..."`.
+- Nếu máy đã có sẵn một tên miền trỏ về IP nhà (ví dụ `sv.ten-mien.vn`), thì chỉ cần tạo CNAME `quiz → sv.ten-mien.vn`. IP nhà đổi thì sửa một bản ghi `sv` là đủ.
+
 Dùng: MC mở `https://quiz.ten-mien-cua-ban.vn/?key=HOST_KEY_CUA_BAN`, học sinh vào `https://quiz.ten-mien-cua-ban.vn/play` (mã QR tự dùng địa chỉ này).
 Nếu bảng xếp hạng không tự cập nhật thì proxy đang gom dữ liệu: kiểm tra lại `proxy_buffering off` / `flush_interval -1`.
